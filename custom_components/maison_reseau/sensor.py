@@ -56,6 +56,7 @@ class FirewallLevel(MaisonReseauEntity, SensorEntity):
 
 class RuleCount(MaisonReseauEntity, SensorEntity):
     _attr_icon = "mdi:router-network"
+    _attr_state_class = SensorStateClass.MEASUREMENT  # numeric history and statistics (issue #1)
 
     def __init__(self, coordinator, key, field):
         super().__init__(coordinator, key)
@@ -72,6 +73,7 @@ class RuleCount(MaisonReseauEntity, SensorEntity):
 
 class DeviceCount(MaisonReseauEntity, SensorEntity):
     _attr_icon = "mdi:devices"
+    _attr_state_class = SensorStateClass.MEASUREMENT  # numeric history and statistics (issue #1)
 
     @property
     def native_value(self):
@@ -87,6 +89,7 @@ class Unavailable(MaisonReseauEntity, SensorEntity):
     """Checks the Livebox did not answer (lets us verify the API names on this firmware)."""
 
     _attr_icon = "mdi:help-network"
+    _attr_state_class = SensorStateClass.MEASUREMENT  # numeric history and statistics (issue #1)
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     @property
